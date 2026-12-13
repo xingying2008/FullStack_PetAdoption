@@ -1,0 +1,28 @@
+@using AdoptionCenter.Models
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.QuickGrid
+
+<div class="gridtools"><label>Find an application <input type="search" @bind="search" @bind:event="oninput" placeholder="Pet, applicant or partner" /></label>
+<label>Status <select @bind="status"><option value="">All statuses</option>@foreach (var state in Enum.GetValues<ApplicationStatus>()) { <option>@Display.Status(state)</option> }</select></label></div>
+@if (!Filtered.Any()) { <div class="empty bottom"><h2>No matching applications</h2><p>New submissions appear here. Clear the filters to see the full queue.</p></div> }
+else {
+    <div class="tablebox bottom"><QuickGrid Items="Filtered" Class="records" ItemKey="row => row.Id">
+        <PropertyColumn Property="@(row => row.Pet)" Title="Pet" Sortable="true" />
+        <PropertyColumn Property="@(row => row.Applicant)" Title="Applicant" Sortable="true" />
+        <PropertyColumn Property="@(row => row.Organization)" Title="Organization" Sortable="true" />
+        <PropertyColumn Property="@(row => row.Status)" Title="Status" Sortable="true" />
+        <TemplateColumn Title="Submitted (SGT)" Context="row">@Display.Singapore(row.Submitted).ToString("d MMM yyyy")</TemplateColumn>
+        <TemplateColumn Title="Record" Context="row"><a href="@($"/applications/{row.Id}")">Open</a></TemplateColumn>
+    </QuickGrid></div>
+}
+
+@code {
+    [Parameter] public QueueRow[] Rows { get; set; } = [];
+    private string search = "", status = "";
+    private IQueryable<QueueRow> Filtered => Rows.Where(row =>
+        (status.Length == 0 || row.Status == status) &&
+        (row.Pet.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+         row.Applicant.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+         row.Organization.Contains(search, StringComparison.OrdinalIgnoreCase))).AsQueryable();
+}

@@ -1,0 +1,77 @@
+@model AdoptionApplication
+@{ ViewData["Title"] = "Application for " + Model.Pet.PetName; var mine=Model.UserId==User.FindFirstValue(ClaimTypes.NameIdentifier);
+bool manage=ViewBag.CanReview; var pending=Model.ApplicationStatus==ApplicationStatus.Pending; }
+<section class="wrap narrow formpage">
+    <a class="back" href="@(mine ? "/applications" : "/manage/applications")">Back to applications</a>
+    <p class="eyebrow">Application #@Model.ApplicationId</p>
+    <h1>@Model.Pet.PetName</h1>
+    <div class="actions">
+        <span class="status @Model.ApplicationStatus.ToString().ToLowerInvariant()">@Display.Status(Model.ApplicationStatus)</span>
+        <a href="/applications/@Model.ApplicationId" data-status-url="/api/applications/@Model.ApplicationId" data-version="@Model.Version">Check latest status</a>
+        <span id="status-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <p class="lead">@Model.Organization.OrgName</p>
+    <dl class="facts">
+        <div>
+            <dt>Applicant</dt>
+            <dd>@Model.User.FullName</dd>
+        </div>
+        <div>
+            <dt>Submitted (SGT)</dt>
+            <dd>@Display.Singapore(Model.ApplicationDate).ToString("d MMM yyyy, HH:mm")</dd>
+        </div>
+        <div>
+            <dt>Contact number</dt>
+            <dd>@Model.ContactPhone</dd>
+        </div>
+        <div>
+            <dt>Housing</dt>
+            <dd>@Model.HousingType</dd>
+        </div>
+        <div>
+            <dt>Pet experience</dt>
+            <dd>@(Model.HasPetExperience ? "Yes" : "No")</dd>
+        </div>
+        <div>
+            <dt>Other pets at home</dt>
+            <dd>@(Model.OtherPetsAtHome ? "Yes" : "No")</dd>
+        </div>
+        @if(Model.ReviewedBy!=null){
+            <div>
+                <dt>Reviewed by</dt>
+                <dd>@Model.ReviewedBy.FullName</dd>
+            </div>
+        }
+    </dl>
+    <h2>Application notes</h2>
+    <p class="story preserve">@Model.Remarks</p>
+    <div class="actions">
+        <a href="/pets/@Model.PetId" class="btn outline">View pet profile</a>
+        @if(pending){
+            <a class="btn outline" href="/applications/@Model.ApplicationId/edit">Edit details</a>
+        }
+    </div>
+    @if(pending && mine){
+        <form class="actionform" action="/applications/@Model.ApplicationId/withdraw" method="post" asp-antiforgery="true" data-confirm="Withdraw this application?">
+            <input type="hidden" name="version" value="@Model.Version"/>
+            <button class="dangerlink">Withdraw application</button>
+        </form>
+    }
+    @if(manage && pending){
+        <section class="panel">
+            <h2>Review application</h2>
+            <p>Approval marks @Model.Pet.PetName as adopted and closes the pet’s other pending applications.</p>
+            <form action="/manage/applications/@Model.ApplicationId/decision" method="post" asp-antiforgery="true" data-confirm="Save this final adoption decision?" class="actions">
+                <input type="hidden" name="version" value="@Model.Version" />
+                <button name="decision" value="Approved" class="btn">Approve</button>
+                <button name="decision" value="Declined" class="btn outline">Decline</button>
+            </form>
+        </section>
+    }
+    @if(manage && Model.ApplicationStatus!=ApplicationStatus.Approved){
+        <form method="post" asp-antiforgery="true" action="/manage/applications/@Model.ApplicationId/delete" data-confirm="Permanently remove this application?" class="actionform">
+            <input type="hidden" name="version" value="@Model.Version" />
+            <button class="dangerlink">Delete application record</button>
+        </form>
+    }
+</section>

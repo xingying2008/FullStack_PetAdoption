@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Request details"; }
+<section class="wrap narrow intro">
+    <a class="back" href="/">Home</a>
+    <h1>We couldn’t complete that request.</h1>
+    <p class="lead">@ViewData["Message"]</p>
+    <div class="actions">
+        <a class="btn" href="/pets">Browse pets</a>
+        @if(User.Identity?.IsAuthenticated == true){
+            <a class="btn outline" href="/applications">My applications</a>
+        }
+    </div>
+</section>

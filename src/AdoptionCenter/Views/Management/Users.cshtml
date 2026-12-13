@@ -1,0 +1,38 @@
+@model List<UserRow>
+@{ ViewData["Title"]="Users and roles"; }
+<div class="wrap">
+    <div class="intro compact">
+        <p class="eyebrow">Administrator</p>
+        <h1>Users and roles</h1>
+    </div>
+    <partial name="_PortalNav"/>
+    <div class="tablebox bottom">
+        <table class="records">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Organization</th>
+                    <th>Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var u in Model){
+                    <tr>
+                        <td>@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td>@u.Role</td>
+                        <td>@u.Organization</td>
+                        <td>
+                        @if(u.Id!=User.FindFirstValue(ClaimTypes.NameIdentifier)){
+                            <a href="/manage/users/@u.Id/edit">Edit access</a>
+                        }
+                        else {<span>Your account</span>}
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

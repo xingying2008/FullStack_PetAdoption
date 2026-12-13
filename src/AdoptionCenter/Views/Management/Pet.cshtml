@@ -1,0 +1,53 @@
+@model PetForm
+@{ int? id=ViewBag.Id; ViewData["Title"]=id.HasValue ? "Edit pet" : "Add a pet"; }
+<section class="wrap narrow formpage">
+    <a class="back" href="/manage/pets">Back to listings</a>
+    <p class="eyebrow">Pet listing</p>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <input asp-for="Version" type="hidden"/>
+        <label asp-for="PetName">Pet name</label>
+        <input asp-for="PetName" maxlength="80" required />
+        <label asp-for="OrgId">Partner organization</label>
+        <select asp-for="OrgId" asp-items="ViewBag.Organizations" disabled="@id.HasValue" required>
+            <option value="">Choose a partner</option>
+        </select>
+        @if(id.HasValue){
+            <input name="OrgId" type="hidden" value="@Model.OrgId"/>
+        }
+        <label asp-for="Species">Species</label>
+        <select asp-for="Species" asp-items="Html.GetEnumSelectList<Species>()" required>
+            <option value="">Choose a species</option>
+        </select>
+        <label asp-for="Breed">Breed</label>
+        <input asp-for="Breed" required />
+        <label asp-for="Gender">Gender</label>
+        <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" required>
+            <option value="">Choose a gender</option>
+        </select>
+        <label asp-for="AgeMonths">Age in months</label>
+        <input asp-for="AgeMonths" type="number" min="0" max="480" required />
+        <label asp-for="Colour">Colour</label>
+        <input asp-for="Colour" required />
+        <label class="check">
+        <input asp-for="HdbApproved"/> Partner has confirmed HDB suitability</label>
+        <label asp-for="ImageUrl">Photo URL</label>
+        <input asp-for="ImageUrl" placeholder="https://… or /images/buddy.webp" maxlength="500"/>
+        <label asp-for="Description">Pet’s story and care needs</label>
+        <textarea asp-for="Description" rows="5" required></textarea>
+        <label asp-for="AdoptionStatus">Listing status</label>
+        <select asp-for="AdoptionStatus" disabled="@(Model.AdoptionStatus==PetStatus.Adopted)">
+            <option value="Available">Available</option>
+            <option value="OnHold">On hold</option>
+            @if(Model.AdoptionStatus==PetStatus.Adopted){
+                <option value="Adopted">Adopted</option>
+            }
+        </select>
+        @if(Model.AdoptionStatus==PetStatus.Adopted){
+            <input name="AdoptionStatus" type="hidden" value="Adopted" />
+        }
+        <button class="btn">Save listing</button>
+    </form>
+</section>

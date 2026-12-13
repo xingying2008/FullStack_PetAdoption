@@ -1,0 +1,52 @@
+@model Pet
+@{ ViewData["Title"] = Model.PetName; }
+<div class="wrap">
+    <a class="back" href="/pets">Back to pets</a>
+    <section class="petdetail">
+        <div class="detailimage picture">
+            @if(Model.ImageUrl != null){<img src="@Model.ImageUrl" alt="@Model.PetName, @Model.Breed" />
+        }<span class="photo-empty" hidden="@(Model.ImageUrl != null)">Photo coming soon</span>
+    </div>
+    <div class="detailcopy">
+        <p class="eyebrow">@Model.Species · @Model.Organization.OrgName</p>
+        <h1>Meet @Model.PetName</h1><span class="status">@Display.Status(Model.AdoptionStatus)</span>
+        <p class="story">@Model.Description</p>
+        <dl class="facts">
+            <div>
+                <dt>Breed</dt>
+                <dd>@Model.Breed</dd>
+            </div>
+            <div>
+                <dt>Age</dt>
+                <dd>@Display.Age(Model.AgeMonths)</dd>
+            </div>
+            <div>
+                <dt>Gender</dt>
+                <dd>@Model.Gender</dd>
+            </div>
+            <div>
+                <dt>Colour</dt>
+                <dd>@Model.Colour</dd>
+            </div>
+            <div>
+                <dt>HDB suitability</dt>
+                <dd>@(Model.HdbApproved ? "Marked suitable by partner" : "Check with partner")</dd>
+            </div>
+        </dl>
+        @if(Model.AdoptionStatus == PetStatus.Available){
+            <a class="btn" href="/pets/@Model.PetId/apply">@(User.Identity?.IsAuthenticated == true ? $"Apply to adopt {Model.PetName}" : "Log in to apply")</a>
+        }
+        else {
+            <p>This listing is closed to new applications.</p>
+        }
+    </div>
+</section>
+<section class="section inset">
+    <div>
+        <p class="eyebrow">Adoption partner</p>
+        <h2>@Model.Organization.OrgName</h2>
+        <p>@Model.Organization.Address</p>
+    </div>
+    <a class="btn outline" href="/partners/@Model.OrgId">View partner and events</a>
+</section>
+</div>

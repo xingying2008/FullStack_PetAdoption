@@ -1,0 +1,24 @@
+@model RoleForm
+@{ AppUser account=ViewBag.Account; ViewData["Title"]="Edit account access"; }
+<section class="wrap narrow formpage">
+    <a class="back" href="/manage/users">Back to users</a>
+    <p class="eyebrow">Account access</p>
+    <h1>@account.FullName</h1>
+    <p>@account.Email</p>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <label asp-for="Role">Account role</label>
+        <select asp-for="Role">
+            @foreach(var role in Roles.All){
+                <option value="@role">@role</option>
+            }
+        </select>
+        <label asp-for="OrgId">Staff organization</label>
+        <select asp-for="OrgId" asp-items="ViewBag.Organizations">
+            <option value="">No organization</option>
+        </select>
+        <small>Staff require one partner organization. Adopter and administrator accounts have no partner assignment.</small>
+        <button class="btn">Save access</button>
+    </form>
+</section>

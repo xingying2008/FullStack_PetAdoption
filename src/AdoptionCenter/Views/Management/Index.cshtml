@@ -1,0 +1,29 @@
+@model PortalPage
+@{ ViewData["Title"]="Management portal"; }
+<section class="wrap">
+    <div class="intro compact">
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Management portal</h1>
+    </div>
+    <partial name="_PortalNav"/>
+    <div class="stats">
+        <a href="/manage/pets"><strong>@Model.Pets</strong><span>Pet listings</span></a>
+        <a href="/manage/applications"><strong>@Model.Pending</strong><span>Pending applications</span></a>
+        <a href="/manage/events"><strong>@Model.Events</strong><span>Partner events</span></a>
+    </div>
+    <section class="section">
+        <div class="sectionhead">
+            <h2>Recent applications</h2>
+            <a class="textlink" href="/manage/applications">Open application queue</a>
+        </div>
+        @if(Model.Recent.Count==0){
+            <p class="empty">New adoption applications will appear here.</p>
+        }
+        @foreach(var a in Model.Recent){
+            <a class="approw" href="/applications/@a.Id">
+            <div><strong>@a.Pet</strong>
+                <p>@a.Applicant · @a.Organization</p>
+            </div><span class="status">@a.Status</span></a>
+        }
+    </section>
+</section>

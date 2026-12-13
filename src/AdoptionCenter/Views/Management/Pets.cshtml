@@ -1,0 +1,48 @@
+@model List<Pet>
+@{ ViewData["Title"]="Manage pets"; }
+<div class="wrap">
+    <div class="intro compact">
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Pet listings</h1>
+    </div>
+    <partial name="_PortalNav"/>
+    <div class="sectionhead">
+        <p>@Model.Count listings</p>
+        <a class="btn" href="/manage/pets/new">Add a pet</a>
+    </div>
+    <div class="tablebox bottom">
+        <table class="records">
+            <thead>
+                <tr>
+                    <th>Pet</th>
+                    <th>Species</th>
+                    <th>Partner</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var p in Model){
+                    <tr>
+                        <td>
+                        <a href="/pets/@p.PetId">@p.PetName</a></td>
+                        <td>@p.Species</td>
+                        <td>@p.Organization.OrgName</td>
+                        <td>@Display.Status(p.AdoptionStatus)</td>
+                        <td>
+                        <div class="rowactions">
+                            <a href="/manage/pets/@p.PetId/edit">Edit</a>
+                            <form action="/manage/pets/@p.PetId/delete" method="post" asp-antiforgery="true" data-confirm="Delete this pet listing?">
+                                <input type="hidden" name="version" value="@p.Version"/>
+                                <button class="dangerlink">Delete</button>
+                            </form>
+                        </div></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if(Model.Count==0){
+            <p class="empty">No pet listings yet.</p>
+        }
+    </div>
+</div>

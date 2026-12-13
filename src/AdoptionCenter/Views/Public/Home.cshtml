@@ -1,0 +1,64 @@
+@model HomePage
+@{ ViewData["Title"] = "Find a pet to adopt"; var hero = Model.Featured; }
+<div class="wrap">
+    <section class="hero">
+        <div class="herocopy">
+            <div class="eyebrow"><span class="line"></span>Pet adoption in Singapore</div>
+            <h1>Find your<br /><em>best friend.</em></h1>
+            <p>Discover cats and dogs from local rescue partners. Get to know their stories and find a companion who fits your home.</p>
+            <div class="actions">
+                <a class="btn light" href="/pets">Browse pets</a>
+                <a class="hero-textlink" href="/adoption-guide">How adoption works</a>
+            </div>
+        </div>
+        <div class="heroimage picture">
+            @if (hero?.ImageUrl != null) { <img src="@hero.ImageUrl" alt="@hero.PetName, a @hero.Breed awaiting adoption" fetchpriority="high" />
+        }
+        <span class="photo-empty" hidden="@(hero?.ImageUrl != null)">Pet adoption in Singapore</span>
+        @if(hero != null) {
+            <a class="herocaption" href="/pets/@hero.PetId"><span>Meet @hero.PetName</span>
+            <small>@hero.Breed · @Display.Age(hero.AgeMonths)</small></a>
+        }
+    </div>
+</section>
+<section class="section">
+    <div class="sectionhead">
+        <div>
+            <p class="eyebrow">Available for adoption</p>
+            <h2>Friends to meet</h2>
+        </div>
+        <a class="textlink" href="/pets">View all pets</a>
+    </div>
+    @if (Model.Pets.Count > 0) {
+        <div class="petgrid">
+            @foreach(var p in Model.Pets) {
+                <partial name="_PetCard" model="p" />
+            }
+        </div>
+    }
+    else if (hero != null) {
+        <p>Meet @hero.PetName in the featured listing above.</p>
+    }
+    else {
+        <div class="empty">
+            <h3>No available listings today</h3>
+            <a href="/partners">Meet our partner organizations</a>
+        </div>
+    }
+</section>
+<section class="section how">
+    <div>
+        <p class="eyebrow">The adoption process</p>
+        <h2>A home in three steps</h2>
+        <a href="/adoption-guide" class="textlink">Read the adoption guide</a>
+    </div>
+    <ol class="steps">
+        <li><strong>Meet the pets</strong>
+        <p>Browse by name or species and read the shelter’s notes.</p></li>
+        <li><strong>Send an application</strong>
+        <p>Tell the partner about your household and daily routine.</p></li>
+        <li><strong>Follow your application</strong>
+        <p>Check your account for the partner’s decision.</p></li>
+    </ol>
+</section>
+</div>

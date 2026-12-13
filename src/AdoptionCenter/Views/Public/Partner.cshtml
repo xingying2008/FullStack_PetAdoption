@@ -1,0 +1,70 @@
+@model PartnerPage
+@{ ViewData["Title"] = Model.Org.OrgName; var me=User.FindFirstValue(ClaimTypes.NameIdentifier); var ownsReview=Model.Reviews.Any(r=>r.UserId==me); }
+<div class="wrap">
+    <a class="back" href="/partners">Back to partners</a>
+    <div class="intro compact">
+        <p class="eyebrow">Adoption partner</p>
+        <h1>@Model.Org.OrgName</h1>
+        <p class="lead">@Model.Org.Address</p>
+    </div>
+    <div class="contactbar"><span>Contact <strong>@Model.Org.ContactPerson</strong></span>
+        <a href="mailto:@Model.Org.Email">@Model.Org.Email</a>
+        <a href="tel:@Model.Org.PhoneNumber">@Model.Org.PhoneNumber</a>
+    </div>
+    <section class="section">
+        <h2>Pets to meet</h2>
+        @if(Model.Pets.Count>0){
+            <div class="petgrid">
+                @foreach(var p in Model.Pets){
+                    <partial name="_PetCard" model="p" />
+                }
+            </div>
+        }
+        else {
+            <p>There are no available listings from this partner right now.</p>
+        }
+    </section>
+    <section class="section ruled" id="events">
+        <h2>Partner events</h2>
+        @if(Model.Events.Count==0){
+            <p>No events have been listed.</p>
+        }
+        @foreach(var e in Model.Events){
+            <article class="eventrow">
+                <div class="datebox"><strong>@e.StartDateTime.ToString("dd")</strong><span>@e.StartDateTime.ToString("MMM")</span>
+                </div>
+                <div><span class="status">@e.EventStatus</span>
+                    <h3>@e.EventName</h3>
+                    <p>@e.EventDescription</p>
+                    <p class="muted">@e.StartDateTime.ToString("d MMM yyyy, HH:mm") – @e.EndDateTime.ToString("d MMM yyyy, HH:mm") SGT · @e.Location</p>
+                </div>
+            </article>
+        }
+    </section>
+    <section class="section ruled" id="reviews">
+        <div class="sectionhead">
+            <h2>Adopter reviews</h2>
+            @if(User.IsInRole(Roles.Adopter) || User.Identity?.IsAuthenticated != true){
+                <a class="btn outline" href="/partners/@Model.Org.OrgId/review">@(ownsReview ? "Edit my review" : "Write a review")</a>
+            }
+        </div>
+        @if(Model.Reviews.Count==0){
+            <p>No reviews yet.</p>
+        }
+        else {
+            <p><strong>@Model.Reviews.Average(r=>r.Rating).ToString("0.0") / 5</strong> from @Model.Reviews.Count @(Model.Reviews.Count == 1 ? "review" : "reviews")</p>
+        }
+        @foreach(var r in Model.Reviews){
+            <article class="review"><strong>@r.User.FullName</strong> <span class="status">@r.Rating / 5</span>
+                <p>@r.Comment</p>
+                <small>@Display.Singapore(r.ReviewDate).ToString("d MMM yyyy")</small>
+                @if(r.UserId==me || User.IsInRole(Roles.Admin)){
+                    <form action="/partners/@r.OrgId/reviews/@r.ReviewId/delete" method="post" asp-antiforgery="true" data-confirm="Remove this review?">
+                        <input type="hidden" name="version" value="@r.Version" />
+                        <button class="dangerlink">Remove review</button>
+                    </form>
+                }
+            </article>
+        }
+    </section>
+</div>

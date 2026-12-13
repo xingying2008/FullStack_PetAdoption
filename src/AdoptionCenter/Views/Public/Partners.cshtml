@@ -1,0 +1,22 @@
+@model List<Organization>
+@{ ViewData["Title"] = "Partner organizations"; }
+<div class="wrap">
+    <section class="intro">
+        <p class="eyebrow">Partner directory</p>
+        <h1>Our adoption partners</h1>
+        <p class="lead">Find the team behind each listing and see their events and reviews.</p>
+    </section>
+    <div class="partnergrid bottom">
+        @foreach(var o in Model){
+            <article class="panel partner">
+                <p class="eyebrow">@o.Address</p>
+                <h2>@o.OrgName</h2>
+                <p>Contact person · @o.ContactPerson</p>
+                <a class="textlink" href="/partners/@o.OrgId">View partner</a>
+            </article>
+        }
+        @if(Model.Count == 0){
+            <p class="empty">Partner profiles will appear here.</p>
+        }
+    </div>
+</div>

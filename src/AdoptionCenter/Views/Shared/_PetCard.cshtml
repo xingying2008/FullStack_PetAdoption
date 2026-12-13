@@ -1,0 +1,16 @@
+@model Pet
+<a class="petcard" href="/pets/@Model.PetId">
+<div class="picture thumb">
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl)) { <img src="@Model.ImageUrl" alt="@Model.PetName, @Model.Breed" loading="lazy" />
+}
+<span class="photo-empty" hidden="@(!string.IsNullOrWhiteSpace(Model.ImageUrl))">Photo coming soon</span>
+<span class="typepill">@Model.Species</span>
+</div>
+<div class="cardtext">
+    <div class="cardtitle">
+        <h3>@Model.PetName</h3><span class="petage">@Display.Age(Model.AgeMonths)</span>
+    </div>
+    <p>@Model.Breed <span aria-hidden="true">·</span> @Model.Gender</p>
+    @if (Model.AdoptionStatus != PetStatus.Available) { <span class="status">@Display.Status(Model.AdoptionStatus)</span> }
+</div>
+</a>

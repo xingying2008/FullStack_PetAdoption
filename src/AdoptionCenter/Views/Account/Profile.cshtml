@@ -1,0 +1,19 @@
+@model ProfileForm
+@{ ViewData["Title"] = "My profile"; }
+<section class="wrap narrow formpage">
+    <p class="eyebrow">My account</p>
+    <h1>My profile</h1>
+    <p class="lead">@User.Identity?.Name</p>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <label asp-for="FullName">Full name</label>
+        <input asp-for="FullName" autocomplete="name" required />
+        <label asp-for="PhoneNumber">Phone number</label>
+        <input asp-for="PhoneNumber" type="tel" autocomplete="tel" />
+        <label asp-for="Address">Address</label>
+        <textarea asp-for="Address" rows="3" autocomplete="street-address"></textarea>
+        <button class="btn">Save profile</button>
+    </form>
+    <a class="textlink" href="/applications">My applications</a>
+</section>

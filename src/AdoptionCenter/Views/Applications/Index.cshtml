@@ -1,0 +1,27 @@
+@model List<AdoptionApplication>
+@{ ViewData["Title"]="My applications"; }
+<section class="wrap">
+    <div class="intro">
+        <p class="eyebrow">My account</p>
+        <h1>My applications</h1>
+        <p class="lead">Follow a decision or update the details of a pending application.</p>
+    </div>
+    @if(Model.Count==0){
+        <div class="empty bottom">
+            <h2>No applications yet</h2>
+            <p>Open a pet’s profile to start your first adoption application.</p>
+            <a class="btn" href="/pets">Browse pets</a>
+        </div>
+    }
+    else {
+        <div class="applist bottom">
+            @foreach(var a in Model){
+                <a class="approw" href="/applications/@a.ApplicationId">
+                <div>
+                    <h3>@a.Pet.PetName</h3>
+                    <p>@a.Organization.OrgName · Submitted @Display.Singapore(a.ApplicationDate).ToString("d MMM yyyy")</p>
+                </div><span class="status @a.ApplicationStatus.ToString().ToLowerInvariant()">@Display.Status(a.ApplicationStatus)</span></a>
+            }
+        </div>
+    }
+</section>

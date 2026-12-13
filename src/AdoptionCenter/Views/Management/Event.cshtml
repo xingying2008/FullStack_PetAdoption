@@ -1,0 +1,30 @@
+@model EventForm
+@{ ViewData["Title"]=ViewBag.Id == null ? "Add event" : "Edit event"; }
+<section class="wrap narrow formpage">
+    <a class="back" href="/manage/events">Back to events</a>
+    <p class="eyebrow">Organization event</p>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <input asp-for="Version" type="hidden"/>
+        <label asp-for="EventName">Event name</label>
+        <input asp-for="EventName" required/>
+        <label asp-for="OrgId">Host organization</label>
+        <select asp-for="OrgId" asp-items="ViewBag.Organizations" required>
+            <option value="">Choose a host</option>
+        </select>
+        <label asp-for="EventDescription">Description</label>
+        <textarea asp-for="EventDescription" rows="4" required></textarea>
+        <label asp-for="Location">Location</label>
+        <input asp-for="Location" required/>
+        <label asp-for="StartDateTime">Starts (Singapore time)</label>
+        <input asp-for="StartDateTime" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" required/>
+        <label asp-for="EndDateTime">Ends (Singapore time)</label>
+        <input asp-for="EndDateTime" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" required/>
+        <label asp-for="EventStatus">Event status</label>
+        <select asp-for="EventStatus" asp-items="Html.GetEnumSelectList<EventStatus>()">
+        </select>
+        <button class="btn">Save event</button>
+    </form>
+</section>

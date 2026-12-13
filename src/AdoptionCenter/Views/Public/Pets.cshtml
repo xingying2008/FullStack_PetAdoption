@@ -1,0 +1,43 @@
+@model BrowsePage
+@{ ViewData["Title"] = "Browse pets"; }
+<div class="wrap">
+    <section class="intro compact">
+        <p class="eyebrow">Pet directory</p>
+        <h1>Find a pet</h1>
+        <p class="lead">Get to know the cats and dogs in our partner shelters.</p>
+    </section>
+    <form class="filters" method="get" action="/pets">
+        <label>Pet name<input name="name" type="search" value="@Model.Name" placeholder="Search by name" /></label>
+        <label>Species<select name="species">
+            <option value="">Cats and dogs</option>
+            @foreach(var s in Enum.GetValues<Species>()){
+                <option value="@s" selected="@(Model.Species == s)">@s</option>
+            }
+        </select></label>
+        <label>Listings<select name="status">
+            @foreach(var s in new[]{"Available","OnHold","Adopted","All"}){
+                <option value="@s" selected="@string.Equals(s,Model.Status,StringComparison.OrdinalIgnoreCase)">@(s == "OnHold" ? "On hold" : s)</option>
+            }
+        </select></label>
+        <label class="check">
+        <input type="checkbox" name="hdb" value="true" checked="@Model.Hdb" /> HDB-suitable only</label>
+        <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="results"><strong>@Model.Pets.Count @(Model.Pets.Count == 1 ? "pet" : "pets") found</strong><span>
+        <a href="/pets/cats">Cats</a> · <a href="/pets/dogs">Dogs</a> · <a href="/pets">Reset filters</a></span>
+    </div>
+    @if(Model.Pets.Count>0){
+        <div class="petgrid bottom">
+            @foreach(var p in Model.Pets){
+                <partial name="_PetCard" model="p" />
+            }
+        </div>
+    }
+    else {
+        <div class="empty bottom">
+            <h2>No pets match this search</h2>
+            <p>Try a shorter name or reset the filters to see all available pets.</p>
+            <a class="btn" href="/pets">Reset filters</a>
+        </div>
+    }
+</div>

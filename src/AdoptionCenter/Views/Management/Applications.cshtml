@@ -1,0 +1,17 @@
+@model QueueRow[]
+@{ ViewData["Title"]="Manage applications"; ViewData["Blazor"]=true; }
+<div class="wrap">
+    <div class="intro compact">
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Applications</h1>
+    </div>
+    <partial name="_PortalNav"/>
+    <div class="sectionhead">
+        <p>Review applications assigned to your organization.</p>
+        <a class="btn" href="/manage/applications/new">Record an application</a>
+    </div>
+    <component type="typeof(ApplicationGrid)" render-mode="ServerPrerendered" param-Rows="Model" />
+</div>
+@section Scripts {
+    <script src="/_framework/blazor.server.js"></script>
+}

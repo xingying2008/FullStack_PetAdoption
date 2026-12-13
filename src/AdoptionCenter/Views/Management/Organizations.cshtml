@@ -1,0 +1,38 @@
+@model List<Organization>
+@{ ViewData["Title"]="Manage organizations"; }
+<div class="wrap">
+    <div class="intro compact">
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Organizations</h1>
+    </div>
+    <partial name="_PortalNav"/>
+    <div class="sectionhead">
+        <p>@Model.Count partner organizations</p>
+        @if(User.IsInRole(Roles.Admin)){
+            <a class="btn" href="/manage/organizations/new">Add organization</a>
+        }
+    </div>
+    <div class="applist bottom">
+        @foreach(var o in Model){
+            <div class="approw">
+                <div>
+                    <h3>
+                    <a href="/partners/@o.OrgId">@o.OrgName</a></h3>
+                    <p>@o.Address · @o.Email</p>
+                </div>
+                <div class="rowactions">
+                    <a href="/manage/organizations/@o.OrgId/edit">Edit</a>
+                    @if(User.IsInRole(Roles.Admin)){
+                        <form action="/manage/organizations/@o.OrgId/delete" method="post" asp-antiforgery="true" data-confirm="Delete this organization?">
+                            <input type="hidden" name="version" value="@o.Version" />
+                            <button class="dangerlink">Delete</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+        @if(Model.Count==0){
+            <p class="empty">No partners to manage yet.</p>
+        }
+    </div>
+</div>

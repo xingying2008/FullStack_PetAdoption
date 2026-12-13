@@ -1,0 +1,17 @@
+@model ApplicationForm
+<input asp-for="Version" type="hidden" />
+<label asp-for="ContactPhone">Contact phone number</label>
+<input asp-for="ContactPhone" type="tel" autocomplete="tel" maxlength="24" required />
+<label asp-for="HousingType">Housing type</label>
+<select asp-for="HousingType" asp-items="Html.GetEnumSelectList<HousingType>()" required>
+    <option value="">Choose a housing type</option>
+</select>
+<label class="check">
+<input asp-for="HasPetExperience" /> I have experience caring for a pet.</label>
+<label class="check">
+<input asp-for="OtherPetsAtHome" /> I currently have other pets at home.</label>
+<label asp-for="Remarks">Why would this pet suit your home?</label>
+<textarea asp-for="Remarks" rows="5" minlength="10" maxlength="1200" required></textarea>
+<small>Include your routine, support at home and any questions for the shelter.</small>
+<label class="check">
+<input asp-for="Confirmed" required /> I confirm these details are correct.</label>

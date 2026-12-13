@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "Build adoption center", "type": "process", "command": "dotnet",
+    "args": ["build", "${workspaceFolder}/src/AdoptionCenter/AdoptionCenter.csproj"],
+    "problemMatcher": "$msCompile"
+  }]
+}

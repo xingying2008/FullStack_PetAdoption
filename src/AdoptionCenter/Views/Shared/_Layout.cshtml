@@ -1,0 +1,70 @@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var team = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Staff);
+    var path = Context.Request.Path;
+}
+<!DOCTYPE html>
+<html lang="en-SG">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        @if (ViewData["Blazor"] is true) { <base href="@Url.Content("~/")" />
+        <link rel="stylesheet" href="~/AdoptionCenter.styles.css" />
+    }
+    <meta name="theme-color" content="#164e42" />
+    <title>@ViewData["Title"] · Cheung Cheung’s Adoption Center</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+    <script src="~/site.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <a class="skip" href="@(Context.Request.Path + Context.Request.QueryString.ToString() + "#main")">Skip to content</a>
+    <header class="mast">
+        <div class="wrap navrow">
+            <a class="brand" href="/" aria-label="Cheung Cheung’s Adoption Center home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>Cheung Cheung’s<small>Adoption Center</small></span></a>
+            <nav class="mainnav" aria-label="Main">
+                <a class="@(path.StartsWithSegments("/pets") ? "active" : "")" href="/pets">Browse pets</a>
+                <a class="@(path.StartsWithSegments("/adoption-guide") ? "active" : "")" href="/adoption-guide">Adoption guide</a>
+                <a class="@(path.StartsWithSegments("/partners") ? "active" : "")" href="/partners">Our partners</a>
+                @if (team) {
+                    <a class="@(path.StartsWithSegments("/manage") ? "active" : "")" href="/manage">Management</a>
+                }
+            </nav>
+            <div class="accountnav">
+                @if (signedIn) {
+                    <details class="accountmenu">
+                        <summary>My account</summary>
+                        <div>
+                            <a href="/applications">My applications</a>
+                            <a href="/account/profile">My profile</a>
+                            <form action="/account/logout" method="post" asp-antiforgery="true">
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
+                } else {
+                    <a class="loginlink" href="/account/login">Log in</a>
+                    <a class="btn small" href="/account/register">Create account</a>
+                }
+            </div>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+        @if (TempData["Notice"] is string notice) {
+            <div role="status" class="wrap notice">@notice</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="foot">
+        <div class="wrap footrow">
+            <div class="footbrand">Cheung Cheung’s <span>Adoption Center</span>
+            </div>
+            <nav aria-label="Footer">
+                <a href="/pets">Browse pets</a>
+                <a href="/adoption-guide">Adoption guide</a>
+                <a href="/partners">Partner organizations</a>
+            </nav><span class="place">Singapore</span>
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

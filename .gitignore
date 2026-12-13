@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/App_Data/
+**/TestResults/
+.vs/
+*.user
+*.db*
+.DS_Store

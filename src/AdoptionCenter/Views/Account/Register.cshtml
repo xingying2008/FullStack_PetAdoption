@@ -1,0 +1,23 @@
+@model RegisterForm
+@{ ViewData["Title"] = "Create account"; }
+<section class="wrap narrow formpage">
+    <p class="eyebrow">Adopter registration</p>
+    <h1>Create an account</h1>
+    <p class="lead">Apply to adopt and follow your application in one place.</p>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <label asp-for="FullName">Full name</label>
+        <input asp-for="FullName" autocomplete="name" maxlength="100" required />
+        <label asp-for="Email">Email address</label>
+        <input asp-for="Email" type="email" autocomplete="email" required />
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" autocomplete="new-password" minlength="8" aria-describedby="password-help" required />
+        <small id="password-help">Use at least 8 characters, including uppercase, lowercase, a number and a symbol.</small>
+        <label asp-for="ConfirmPassword">Confirm password</label>
+        <input asp-for="ConfirmPassword" autocomplete="new-password" required />
+        <button class="btn">Create account</button>
+    </form>
+    <p>Already registered? <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a></p>
+</section>

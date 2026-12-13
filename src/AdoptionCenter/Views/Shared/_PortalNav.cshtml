@@ -1,0 +1,10 @@
+<nav class="portalnav" aria-label="Management">
+    <a href="/manage">Overview</a>
+    <a href="/manage/pets">Pet listings</a>
+    <a href="/manage/applications">Applications</a>
+    <a href="/manage/organizations">Organizations</a>
+    <a href="/manage/events">Events</a>
+    @if(User.IsInRole(Roles.Admin)){
+        <a href="/manage/users">Users and roles</a>
+    }
+</nav>

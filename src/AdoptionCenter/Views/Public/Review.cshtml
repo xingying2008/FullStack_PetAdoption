@@ -1,0 +1,22 @@
+@model ReviewForm
+@{ ViewData["Title"] = "Partner review"; Organization org=ViewBag.Org; }
+<section class="wrap narrow formpage">
+    <a class="back" href="/partners/@org.OrgId">Back to partner</a>
+    <p class="eyebrow">Adopter review</p>
+    <h1>Review @org.OrgName</h1>
+    <form method="post" asp-antiforgery="true" class="formbox">
+        <div asp-validation-summary="All">
+        </div>
+        <input asp-for="Version" type="hidden" />
+        <label asp-for="Rating">Rating</label>
+        <select asp-for="Rating" required>
+            <option value="">Choose a rating</option>
+            @for(int n=1;n<=5;n++){
+                <option value="@n">@n out of 5</option>
+            }
+        </select>
+        <label asp-for="Comment">Your experience</label>
+        <textarea asp-for="Comment" rows="5" maxlength="1000" required></textarea>
+        <button class="btn">Save review</button>
+    </form>
+</section>

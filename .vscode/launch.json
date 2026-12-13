@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Run Adoption Center", "type": "coreclr", "request": "launch",
+    "preLaunchTask": "Build adoption center", "program": "${workspaceFolder}/src/AdoptionCenter/bin/Debug/net10.0/AdoptionCenter.dll",
+    "cwd": "${workspaceFolder}/src/AdoptionCenter",
+    "env": { "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": "http://localhost:5080" },
+    "serverReadyAction": { "action": "openExternally", "pattern": "\\bNow listening on:\\s+(https?://\\S+)" }
+  }]
+}
